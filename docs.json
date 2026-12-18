@@ -72,6 +72,17 @@
                   "docs/ja/agentic-audiences-embedding-exchange",
                   "docs/ja/agentic-audiences-embedding-taxonomy"
                 ]
+              },
+              {
+                "group": "リファレンス実装",
+                "pages": [
+                  "docs/ja/agentic-direct",
+                  "docs/ja/buyer-agent",
+                  "docs/ja/buyer-agent-architecture",
+                  "docs/ja/seller-agent",
+                  "docs/ja/seller-agent-architecture",
+                  "docs/ja/registry-agent"
+                ]
               }
             ]
           }
@@ -135,6 +146,17 @@
                   "docs/en/agentic-audiences-systems-and-models",
                   "docs/en/agentic-audiences-embedding-exchange",
                   "docs/en/agentic-audiences-embedding-taxonomy"
+                ]
+              },
+              {
+                "group": "Reference Implementations",
+                "pages": [
+                  "docs/en/agentic-direct",
+                  "docs/en/buyer-agent",
+                  "docs/en/buyer-agent-architecture",
+                  "docs/en/seller-agent",
+                  "docs/en/seller-agent-architecture",
+                  "docs/en/registry-agent"
                 ]
               }
             ]

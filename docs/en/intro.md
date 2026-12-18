@@ -49,6 +49,9 @@ This site collects IAB Tech Lab specifications in their original English and in 
 - **Agentic Audiences Systems and Models** - The end-to-end architecture of Agentic Audiences
 - **Agentic Audiences Embedding Exchange (Draft v0.1)** - A wire format for exchanging contextual embeddings between agents
 - **Agentic Audiences Embedding Taxonomy (Draft v0.1)** - A classification of the embeddings exchanged through Agentic Audiences
+- **Agentic Direct** (reference implementation) - A2A and MCP orchestration for OpenDirect v2.1
+- **Buyer Agent / Seller Agent** (reference implementations) - AAMP's reference buyer and seller agents, with architecture overviews
+- **Registry Agent** (example) - An example agent for the Tech Lab Agent Registry
 
 ---
 

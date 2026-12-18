@@ -27,11 +27,11 @@ AAMP ハブには次のリポジトリが掲載されています。
 
 | リポジトリ | 役割 | 本サイトでの掲載 |
 | :--- | :--- | :--- |
-| [Agentic Direct](https://github.com/IABTechLab/agentic-direct) | エージェント間のやり取りを担う中核の通信フレームワークとオーケストレーション層。OpenDirect 2.1 を A2A と MCP で扱う | なし（リファレンス実装） |
-| [Buyer Agent](https://github.com/IABTechLab/buyer-agent) | デマンドサイドのエージェントのロジックと意思決定ワークフローのリファレンス実装 | なし（リファレンス実装） |
-| [Seller Agent](https://github.com/IABTechLab/seller-agent) | サプライサイドの調整とマーケットプレイスでのやり取りのリファレンス実装 | なし（リファレンス実装） |
+| [Agentic Direct](https://github.com/IABTechLab/agentic-direct) | エージェント間のやり取りを担う中核の通信フレームワークとオーケストレーション層。OpenDirect 2.1 を A2A と MCP で扱う | [Agentic Direct](/docs/ja/agentic-direct)（リファレンス実装） |
+| [Buyer Agent](https://github.com/IABTechLab/buyer-agent) | デマンドサイドのエージェントのロジックと意思決定ワークフローのリファレンス実装 | [Buyer Agent](/docs/ja/buyer-agent)、[アーキテクチャ](/docs/ja/buyer-agent-architecture) |
+| [Seller Agent](https://github.com/IABTechLab/seller-agent) | サプライサイドの調整とマーケットプレイスでのやり取りのリファレンス実装 | [Seller Agent](/docs/ja/seller-agent)、[アーキテクチャ](/docs/ja/seller-agent-architecture) |
 | [OpenProposal](https://github.com/IABTechLab/OpenProposal) | パブリッシャーが広告商品やパッケージを定義し、RFP への回答として表現するための標準 | [OpenProposal 1.0](/docs/ja/openproposal-1.0)、[変更履歴](/docs/ja/openproposal-1.0-changelog)、[未解決の論点](/docs/ja/openproposal-1.0-open-questions) |
-| [Registry Agent（サンプル）](https://github.com/IABTechLab/registry-agent-example) | Tech Lab の Agent Registry を使ったエージェントの検出・登録・連携のサンプル | なし（サンプルコード） |
+| [Registry Agent（サンプル）](https://github.com/IABTechLab/registry-agent-example) | Tech Lab の Agent Registry を使ったエージェントの検出・登録・連携のサンプル | [Registry Agent](/docs/ja/registry-agent)（サンプルコード） |
 | [Agentic RTB Framework（ARTF）](https://github.com/IABTechLab/agentic-rtb-framework) | ホストプラットフォーム内で動作し、オーケストレーション側のプラットフォームから直接呼び出されるエージェントサービスの基盤 | [Agentic RTB Framework 1.0](/docs/ja/agentic-rtb-framework-1.0/ja) |
 | [Agentic Audiences](https://github.com/IABTechLab/agentic-audiences) | 広告エージェント間で埋め込み（アイデンティティ・コンテキスト・強化の各シグナル）を交換するためのオープンプロトコル | [Systems and Models](/docs/ja/agentic-audiences-systems-and-models)、[Embedding Exchange](/docs/ja/agentic-audiences-embedding-exchange)、[Embedding Taxonomy](/docs/ja/agentic-audiences-embedding-taxonomy) |
 
@@ -47,4 +47,8 @@ AAMP ハブには次のリポジトリが掲載されています。
 - **Agentic Audiences Embedding Exchange（Draft v0.1）**：エージェント間で埋め込みを交換するためのワイヤーフォーマットです。
 - **Agentic Audiences Embedding Taxonomy（Draft v0.1）**：Agentic Audiences で交換される埋め込みの分類体系です。
 
-Buyer Agent、Seller Agent、Agentic Direct、Registry Agent の各リポジトリは仕様書ではなくソフトウェアであり、更新頻度も高いため、本サイトでは翻訳せずリンクのみを掲載しています。
+Agentic Direct、Buyer Agent、Seller Agent、Registry Agent の各リポジトリは、仕様書ではなくリファレンス実装です。本サイトでは主要なドキュメントを「リファレンス実装」に掲載しています。ページ内のコマンドやコードは各リポジトリを指します。
+
+- **Agentic Direct**：OpenDirect v2.1 向けの A2A と MCP によるオーケストレーションです。
+- **Buyer Agent・Seller Agent**：各 SDK のトップページとアーキテクチャの概要です。その他のガイドや API リファレンスは、[Buyer Agent](https://iabtechlab.github.io/buyer-agent/) と [Seller Agent](https://iabtechlab.github.io/seller-agent/) のドキュメントサイト（英語）を参照してください。
+- **Registry Agent**：Tech Lab の Agent Registry を使うエージェントのサンプルです。原文リポジトリにはライセンスの記載がありません。

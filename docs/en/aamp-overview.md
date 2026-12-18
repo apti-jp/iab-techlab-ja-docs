@@ -27,11 +27,11 @@ The AAMP hub lists the following repositories.
 
 | Repository | Role | On this site |
 | :--- | :--- | :--- |
-| [Agentic Direct](https://github.com/IABTechLab/agentic-direct) | Core communication framework and orchestration layer for agent interaction, built on OpenDirect 2.1 with A2A and MCP | — (reference implementation) |
-| [Buyer Agent](https://github.com/IABTechLab/buyer-agent) | Reference implementation of demand-side agent logic and decision workflows | — (reference implementation) |
-| [Seller Agent](https://github.com/IABTechLab/seller-agent) | Reference implementation of supply-side coordination and marketplace interaction | — (reference implementation) |
+| [Agentic Direct](https://github.com/IABTechLab/agentic-direct) | Core communication framework and orchestration layer for agent interaction, built on OpenDirect 2.1 with A2A and MCP | [Agentic Direct](/docs/en/agentic-direct) (reference implementation) |
+| [Buyer Agent](https://github.com/IABTechLab/buyer-agent) | Reference implementation of demand-side agent logic and decision workflows | [Buyer Agent](/docs/en/buyer-agent), [Architecture](/docs/en/buyer-agent-architecture) |
+| [Seller Agent](https://github.com/IABTechLab/seller-agent) | Reference implementation of supply-side coordination and marketplace interaction | [Seller Agent](/docs/en/seller-agent), [Architecture](/docs/en/seller-agent-architecture) |
 | [OpenProposal](https://github.com/IABTechLab/OpenProposal) | Standard for publishers to define advertising products and packages and to represent them in RFP responses | [OpenProposal 1.0](/docs/en/openproposal-1.0), [Changelog](/docs/en/openproposal-1.0-changelog), [Open Questions](/docs/en/openproposal-1.0-open-questions) |
-| [Registry Agent (Example)](https://github.com/IABTechLab/registry-agent-example) | Example of agent discovery, registration and coordination with the Tech Lab Agent Registry | — (example code) |
+| [Registry Agent (Example)](https://github.com/IABTechLab/registry-agent-example) | Example of agent discovery, registration and coordination with the Tech Lab Agent Registry | [Registry Agent](/docs/en/registry-agent) (example code) |
 | [Agentic RTB Framework (ARTF)](https://github.com/IABTechLab/agentic-rtb-framework) | Foundation for agent services that run inside a host platform and that the orchestrating platform calls directly | [Agentic RTB Framework 1.0](/docs/en/agentic-rtb-framework-1.0/en) |
 | [Agentic Audiences](https://github.com/IABTechLab/agentic-audiences) | Open protocol for exchanging embeddings (identity, contextual and reinforcement signals) between advertising agents | [Systems and Models](/docs/en/agentic-audiences-systems-and-models), [Embedding Exchange](/docs/en/agentic-audiences-embedding-exchange), [Embedding Taxonomy](/docs/en/agentic-audiences-embedding-taxonomy) |
 
@@ -47,4 +47,8 @@ The [Deals API 1.0](/docs/en/deal-api-1.0), which synchronizes deal information 
 - **Agentic Audiences Embedding Exchange (Draft v0.1)**: a wire format for exchanging embeddings between agents.
 - **Agentic Audiences Embedding Taxonomy (Draft v0.1)**: a classification of the embeddings exchanged through Agentic Audiences.
 
-The Buyer Agent, Seller Agent, Agentic Direct and Registry Agent repositories are software, not specifications, and change frequently, so this site links to them rather than translating them.
+The Agentic Direct, Buyer Agent, Seller Agent and Registry Agent repositories are reference implementations, not specifications. This site carries their main documentation under "Reference Implementations"; commands and code in those pages refer to the repositories themselves.
+
+- **Agentic Direct**: A2A and MCP orchestration for OpenDirect v2.1.
+- **Buyer Agent** and **Seller Agent**: the home page and architecture overview of each SDK. Their other guides and API references are on the [Buyer Agent](https://iabtechlab.github.io/buyer-agent/) and [Seller Agent](https://iabtechlab.github.io/seller-agent/) documentation sites.
+- **Registry Agent**: an example agent for the Tech Lab Agent Registry. Its repository does not state a license.
