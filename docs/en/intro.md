@@ -43,8 +43,10 @@ This site collects IAB Tech Lab specifications in their original English and in 
 #### AAMP (Agentic Advertising Management Protocols)
 - **AAMP Overview** - An overview of IAB Tech Lab's agentic initiative (AAMP) and how its repositories fit together
 - **OpenProposal 1.0** - The core AAMP 3.0 object: a machine-readable description of what is bought and sold, from initial brief to binding commercial terms
+- **OpenProposal Changelog / Open Questions** - Changes from draft 1 to 1.0, and how draft 1's open questions were resolved
 - **Agentic RTB Framework 1.0** - A specification for using agent-driven containers in OpenRTB and digital advertising
 - **Deals API 1.0** - An API specification for synchronizing deal information between buy-side and sell-side platforms
+- **Agentic Audiences Systems and Models** - The end-to-end architecture of Agentic Audiences
 - **Agentic Audiences Embedding Exchange (Draft v0.1)** - A wire format for exchanging contextual embeddings between agents
 - **Agentic Audiences Embedding Taxonomy (Draft v0.1)** - A classification of the embeddings exchanged through Agentic Audiences
 

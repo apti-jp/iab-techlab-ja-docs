@@ -30,18 +30,20 @@ AAMP ハブには次のリポジトリが掲載されています。
 | [Agentic Direct](https://github.com/IABTechLab/agentic-direct) | エージェント間のやり取りを担う中核の通信フレームワークとオーケストレーション層。OpenDirect 2.1 を A2A と MCP で扱う | なし（リファレンス実装） |
 | [Buyer Agent](https://github.com/IABTechLab/buyer-agent) | デマンドサイドのエージェントのロジックと意思決定ワークフローのリファレンス実装 | なし（リファレンス実装） |
 | [Seller Agent](https://github.com/IABTechLab/seller-agent) | サプライサイドの調整とマーケットプレイスでのやり取りのリファレンス実装 | なし（リファレンス実装） |
-| [OpenProposal](https://github.com/IABTechLab/OpenProposal) | パブリッシャーが広告商品やパッケージを定義し、RFP への回答として表現するための標準 | [OpenProposal 1.0](/docs/ja/openproposal-1.0) |
+| [OpenProposal](https://github.com/IABTechLab/OpenProposal) | パブリッシャーが広告商品やパッケージを定義し、RFP への回答として表現するための標準 | [OpenProposal 1.0](/docs/ja/openproposal-1.0)、[変更履歴](/docs/ja/openproposal-1.0-changelog)、[未解決の論点](/docs/ja/openproposal-1.0-open-questions) |
 | [Registry Agent（サンプル）](https://github.com/IABTechLab/registry-agent-example) | Tech Lab の Agent Registry を使ったエージェントの検出・登録・連携のサンプル | なし（サンプルコード） |
 | [Agentic RTB Framework（ARTF）](https://github.com/IABTechLab/agentic-rtb-framework) | ホストプラットフォーム内で動作し、オーケストレーション側のプラットフォームから直接呼び出されるエージェントサービスの基盤 | [Agentic RTB Framework 1.0](/docs/ja/agentic-rtb-framework-1.0/ja) |
-| [Agentic Audiences](https://github.com/IABTechLab/agentic-audiences) | 広告エージェント間で埋め込み（アイデンティティ・コンテキスト・強化の各シグナル）を交換するためのオープンプロトコル | [Embedding Exchange](/docs/ja/agentic-audiences-embedding-exchange)、[Embedding Taxonomy](/docs/ja/agentic-audiences-embedding-taxonomy) |
+| [Agentic Audiences](https://github.com/IABTechLab/agentic-audiences) | 広告エージェント間で埋め込み（アイデンティティ・コンテキスト・強化の各シグナル）を交換するためのオープンプロトコル | [Systems and Models](/docs/ja/agentic-audiences-systems-and-models)、[Embedding Exchange](/docs/ja/agentic-audiences-embedding-exchange)、[Embedding Taxonomy](/docs/ja/agentic-audiences-embedding-taxonomy) |
 
 バイサイドとセルサイドのプラットフォーム間でディール情報を同期する [Deals API 1.0](/docs/ja/deal-api-1.0) は、AAMP における「Agentic Deals」の基盤となる仕様であり、本セクションに含めています。
 
 ## 本セクションのドキュメント
 
 - **OpenProposal 1.0**：AAMP 3.0 の中核オブジェクト。何が売買されるのかを、最初のブリーフから拘束力のある取引条件まで記述します。
+- **OpenProposal 変更履歴・未解決の論点**：Draft 1 から 1.0 への変更点と、Draft 1 の未解決の論点それぞれの結論です。
 - **Agentic RTB Framework 1.0**：OpenRTB およびデジタル広告におけるエージェント駆動型コンテナの仕様です。
 - **Deals API 1.0**：プラットフォーム間でディール情報を同期するための API 仕様です。
+- **Agentic Audiences システムとモデル**：Agentic Audiences のエンドツーエンドのアーキテクチャです。
 - **Agentic Audiences Embedding Exchange（Draft v0.1）**：エージェント間で埋め込みを交換するためのワイヤーフォーマットです。
 - **Agentic Audiences Embedding Taxonomy（Draft v0.1）**：Agentic Audiences で交換される埋め込みの分類体系です。
 

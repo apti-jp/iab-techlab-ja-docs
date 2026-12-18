@@ -30,18 +30,20 @@ The AAMP hub lists the following repositories.
 | [Agentic Direct](https://github.com/IABTechLab/agentic-direct) | Core communication framework and orchestration layer for agent interaction, built on OpenDirect 2.1 with A2A and MCP | — (reference implementation) |
 | [Buyer Agent](https://github.com/IABTechLab/buyer-agent) | Reference implementation of demand-side agent logic and decision workflows | — (reference implementation) |
 | [Seller Agent](https://github.com/IABTechLab/seller-agent) | Reference implementation of supply-side coordination and marketplace interaction | — (reference implementation) |
-| [OpenProposal](https://github.com/IABTechLab/OpenProposal) | Standard for publishers to define advertising products and packages and to represent them in RFP responses | [OpenProposal 1.0](/docs/en/openproposal-1.0) |
+| [OpenProposal](https://github.com/IABTechLab/OpenProposal) | Standard for publishers to define advertising products and packages and to represent them in RFP responses | [OpenProposal 1.0](/docs/en/openproposal-1.0), [Changelog](/docs/en/openproposal-1.0-changelog), [Open Questions](/docs/en/openproposal-1.0-open-questions) |
 | [Registry Agent (Example)](https://github.com/IABTechLab/registry-agent-example) | Example of agent discovery, registration and coordination with the Tech Lab Agent Registry | — (example code) |
 | [Agentic RTB Framework (ARTF)](https://github.com/IABTechLab/agentic-rtb-framework) | Foundation for agent services that run inside a host platform and that the orchestrating platform calls directly | [Agentic RTB Framework 1.0](/docs/en/agentic-rtb-framework-1.0/en) |
-| [Agentic Audiences](https://github.com/IABTechLab/agentic-audiences) | Open protocol for exchanging embeddings (identity, contextual and reinforcement signals) between advertising agents | [Embedding Exchange](/docs/en/agentic-audiences-embedding-exchange), [Embedding Taxonomy](/docs/en/agentic-audiences-embedding-taxonomy) |
+| [Agentic Audiences](https://github.com/IABTechLab/agentic-audiences) | Open protocol for exchanging embeddings (identity, contextual and reinforcement signals) between advertising agents | [Systems and Models](/docs/en/agentic-audiences-systems-and-models), [Embedding Exchange](/docs/en/agentic-audiences-embedding-exchange), [Embedding Taxonomy](/docs/en/agentic-audiences-embedding-taxonomy) |
 
 The [Deals API 1.0](/docs/en/deal-api-1.0), which synchronizes deal information between buy-side and sell-side platforms, is the basis for the "Agentic Deals" work in AAMP and is listed in this section as well.
 
 ## Documents in this section
 
 - **OpenProposal 1.0**: the core AAMP 3.0 object, describing what is bought and sold from the initial brief to binding commercial terms.
+- **OpenProposal Changelog** and **Open Questions**: what changed from draft 1 to 1.0, and where each open question of draft 1 landed.
 - **Agentic RTB Framework 1.0**: agent-driven containers for OpenRTB and digital advertising.
 - **Deals API 1.0**: an API for synchronizing deal information between platforms.
+- **Agentic Audiences Systems and Models**: the end-to-end architecture of Agentic Audiences.
 - **Agentic Audiences Embedding Exchange (Draft v0.1)**: a wire format for exchanging embeddings between agents.
 - **Agentic Audiences Embedding Taxonomy (Draft v0.1)**: a classification of the embeddings exchanged through Agentic Audiences.
 
