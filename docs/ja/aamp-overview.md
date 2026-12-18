@@ -1,0 +1,48 @@
+---
+title: "AAMP 概要"
+sidebarTitle: "AAMP 概要"
+description: "IAB Tech Lab の Agentic Advertising Management Protocols（AAMP）の概要。取り組みの範囲、各リポジトリの位置づけ、本サイトで掲載している AAMP 関連ドキュメントをまとめています。"
+---
+
+> このページは、本サイト向けに APTI が作成した解説です。IAB Tech Lab の公式ドキュメントではありません。AAMP の正式な説明は [AAMP ハブリポジトリ](https://github.com/IABTechLab/AAMP) を参照してください。
+
+## AAMP とは
+
+AAMP（Agentic Advertising Management Protocols）は、IAB Tech Lab が広告エコシステムと連携して進めているエージェント関連の取り組みすべてを束ねる包括的なイニシアチブです。デジタル広告において、AI エージェントがバイヤーやセラーに代わって取引を行う「エージェント型取引」を支えるオープンソースのフレームワークとして開発されています。
+
+AAMP は単一の固定された仕様ではありません。各コンポーネントはそれぞれ独立したリポジトリで管理され、個別にセマンティックバージョニングされます。リリースは GitHub のタグとリリースノートで公開され、リポジトリ間の整合はガバナンス上の調整によって取られます。AAMP ハブは安定版のリリースを参照します。
+
+## リリースの流れ
+
+| リリース | 時期 | 主な内容 |
+| :--- | :--- | :--- |
+| AAMP 2.0 | 2026 年 4 月 | 取引に使える Buyer Agent / Seller Agent SDK（[発表](https://iabtechlab.com/aamp-2-0-release-brings-transaction-ready-buyer-and-seller-agent-sdks/)） |
+| AAMP 2.3 | 2026 年 7 月 30 日 | エンタープライズ向け基盤、プライバシー面のデューデリジェンス、価格面のセーフガード（[発表](https://iabtechlab.com/press-releases/iab-tech-lab-releases-aamp-2-3-bringing-enterprise-grade-infrastructure-and-privacy-diligence-to-agentic-advertising/)） |
+| AAMP 3.0 | 2026 年 9 月 22 日（ドラフト） | OpenProposal をパブリックコメント向けに公開（[発表](https://iabtechlab.com/press-releases/iab-tech-lab-introduces-aamp-3-0-with-openproposal/)） |
+| OpenProposal 1.0 | 2026 年 12 月 16 日 | パブリックコメントを反映した AAMP 3.0 中核オブジェクトの Version 1.0 |
+
+## AAMP のリポジトリ
+
+AAMP ハブには次のリポジトリが掲載されています。
+
+| リポジトリ | 役割 | 本サイトでの掲載 |
+| :--- | :--- | :--- |
+| [Agentic Direct](https://github.com/IABTechLab/agentic-direct) | エージェント間のやり取りを担う中核の通信フレームワークとオーケストレーション層。OpenDirect 2.1 を A2A と MCP で扱う | なし（リファレンス実装） |
+| [Buyer Agent](https://github.com/IABTechLab/buyer-agent) | デマンドサイドのエージェントのロジックと意思決定ワークフローのリファレンス実装 | なし（リファレンス実装） |
+| [Seller Agent](https://github.com/IABTechLab/seller-agent) | サプライサイドの調整とマーケットプレイスでのやり取りのリファレンス実装 | なし（リファレンス実装） |
+| [OpenProposal](https://github.com/IABTechLab/OpenProposal) | パブリッシャーが広告商品やパッケージを定義し、RFP への回答として表現するための標準 | [OpenProposal 1.0](/docs/ja/openproposal-1.0) |
+| [Registry Agent（サンプル）](https://github.com/IABTechLab/registry-agent-example) | Tech Lab の Agent Registry を使ったエージェントの検出・登録・連携のサンプル | なし（サンプルコード） |
+| [Agentic RTB Framework（ARTF）](https://github.com/IABTechLab/agentic-rtb-framework) | ホストプラットフォーム内で動作し、オーケストレーション側のプラットフォームから直接呼び出されるエージェントサービスの基盤 | [Agentic RTB Framework 1.0](/docs/ja/agentic-rtb-framework-1.0/ja) |
+| [Agentic Audiences](https://github.com/IABTechLab/agentic-audiences) | 広告エージェント間で埋め込み（アイデンティティ・コンテキスト・強化の各シグナル）を交換するためのオープンプロトコル | [Embedding Exchange](/docs/ja/agentic-audiences-embedding-exchange)、[Embedding Taxonomy](/docs/ja/agentic-audiences-embedding-taxonomy) |
+
+バイサイドとセルサイドのプラットフォーム間でディール情報を同期する [Deals API 1.0](/docs/ja/deal-api-1.0) は、AAMP における「Agentic Deals」の基盤となる仕様であり、本セクションに含めています。
+
+## 本セクションのドキュメント
+
+- **OpenProposal 1.0**：AAMP 3.0 の中核オブジェクト。何が売買されるのかを、最初のブリーフから拘束力のある取引条件まで記述します。
+- **Agentic RTB Framework 1.0**：OpenRTB およびデジタル広告におけるエージェント駆動型コンテナの仕様です。
+- **Deals API 1.0**：プラットフォーム間でディール情報を同期するための API 仕様です。
+- **Agentic Audiences Embedding Exchange（Draft v0.1）**：エージェント間で埋め込みを交換するためのワイヤーフォーマットです。
+- **Agentic Audiences Embedding Taxonomy（Draft v0.1）**：Agentic Audiences で交換される埋め込みの分類体系です。
+
+Buyer Agent、Seller Agent、Agentic Direct、Registry Agent の各リポジトリは仕様書ではなくソフトウェアであり、更新頻度も高いため、本サイトでは翻訳せずリンクのみを掲載しています。
