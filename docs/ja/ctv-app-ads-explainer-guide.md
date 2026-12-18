@@ -1,5 +1,5 @@
 ---
-title: "ctv app-ads explainer guide"
+title: "CTV app-ads.txt Explainer Guide"
 description: "CTV/OTT環境における複数事業者間の広告在庫共有を、ads.txt／app-ads.txtの拡張（inventorypartnerdomain）で正しく検証・運用するためのガイドです。"
 ---
 Released March 2021

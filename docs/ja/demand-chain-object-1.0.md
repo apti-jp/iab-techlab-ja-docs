@@ -1,5 +1,5 @@
 ---
-title: "demand chain object 1.0"
+title: "DemandChain Object 1.0"
 description: "広告クリエイティブの購入に関与するすべての買い手側事業者を可視化し、買い手サイドの透明性を高めます。"
 ---
 Released March 2021

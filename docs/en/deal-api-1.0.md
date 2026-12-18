@@ -1,10 +1,12 @@
 ---
-title: "Deal Sync API Specification"
-sidebarTitle: "Deal Sync API"
+title: "Deals API 1.0"
+sidebarTitle: "Deals API"
 description: "An API specification for synchronizing deal information between buy-side and sell-side platforms. It reduces manual entry, increases transparency in curated deals, and standardizes deal setup across systems."
 ---
 
-Deal Sync API Specification
+Finalized February 6, 2026
+
+This document is available online at [https://iabtechlab.com/standards/dealsapi/](https://iabtechlab.com/standards/dealsapi/). The source is maintained at [https://github.com/IABTechLab/deal-api](https://github.com/IABTechLab/deal-api).
 
 # About the IAB Tech Lab
 
@@ -34,7 +36,7 @@ This API has multiple implications including lowering manual entry by making the
 
 ## What it is
 
-- API that provides subscribers with static information about a given Deal that outlines the tenents of the Deal.
+- API that provides subscribers with static information about a given Deal that outlines the tenants of the Deal.
 - This MVP is a one-party design for the origin system to PUSH information about the deal into the receiving system(s) from the system where it was created (e.g. SSP → DSP). It also allows the same system to query the receiving system for the Deal status after initial deal send. Future versions will likely add support for bi-directional communications.
 - Version 1.0 of this API does not support differential overrides, but 1.1 will. For the 1.0 version, periodic polling by the deal receiver can be used as a fallback. To ensure data integrity, deal receivers are encouraged to implement periodic polling as a fallback mechanism to handle any missed notifications.
 
@@ -64,19 +66,19 @@ An HTTP POST endpoint implemented by the receiving system to accept data pushed 
 | `id` | string; **required** | A unique identifier for the direct deal in origin's namespace. |
 | `name` | string, recommended | Name of the deal as created in the origin system. Note: This name may be displayed to the buyer. The person inputting the deal into the `origin` system should consider that when setting up the deal. |
 | `created` | string | UTC timestamp in seconds in ISO-8601 of when the deal was created in the Origin system |
-| `sellerstatus` | int, default 0, recommended | Status of the deal in the sellers system where:  `0` = deal is active  `1` = deal is paused  `2` = deal is pending   `4` = deal is complete (ie. selling scomplete (ie. selling system shows deal has completed)   `4` = deal is archived (cannot be active again) |
+| `sellerstatus` | int, default 0, recommended | Status of the deal in the sellers system where:<br /> `0` = deal is active<br /> `1` = deal is paused<br /> `2` = deal is pending<br />  `3` = deal is complete (ie. selling scomplete (ie. selling system shows deal has completed)<br />  `4` = deal is archived (cannot be active again) |
 | `origin` | string, **required** | The advertising system domain of the business entity that will receive bid responses for the deal, typically the SSP hosting the API. |
-| `seller` | string, recommended | Canonical domain of the business entity who sold the deal. This may be the same as the origin or curator, but it also could be any intermediate seller.    [See Implementation Guidance for additional detail](#origin-curator-and-seller) |
+| `seller` | string, recommended | Canonical domain of the business entity who sold the deal. This may be the same as the origin or curator, but it also could be any intermediate seller. <br /><br /> [See Implementation Guidance for additional detail](#origin-curator-and-seller) |
 | `desc` | string | Short description for the deal to help the receiver locate the deal once it has been sent. It is strongly recommended to keep this field to 250 characters or less. |
-| `wseat` | string array, recommended | Allowed list of buyer seats (e.g., advertisers, agencies) allowed to bid on this impression.   IDs of seats and knowledge of the buyer's customers to which they refer must be coordinated between bidders and the exchange <i>a priori</i>.   At most, only one of `wseat` and `bseat` should be used in the same request. Omission of both implies no seat restrictions. |
-| `bseat` | string array | Block list of buyer seats (e.g., advertisers, agencies) restricted from bidding on this impression. IDs of seats and knowledge of the buyer's customers to which they refer must be coordinated between bidders and the exchange <i>a priori</i>.   At most, only one of `wseat` and `bseat` should be used in the same request. Omission of both implies no seat restrictions.|
-| `adtypes` | int array | The format of the ad creative(s) supported by the inventory in the deal:  `1` = Banner  `2` = Video  `3` = Audio  `4` = Native  If this is empty or missing, the deal is assumed to apply to all types of ad creative. |
-| `auxdata` | int | Indicates if there is non-publisher data (i.e. a non-publisher data layer) applied in this package with an associated fee where:  `0` = undisclosed  `1` = yes, at start of deal and will not be modified  `2` = yes and subject to change after start of deal  `3` = no and will not be modified  `4` = no and subject to change after start of deal  [See implementation guidance for additional detail](#auxiliary-data) |
-| `pubcount` | int | Indicates if there is more than one publishing company:  `0` = undisclosed  `1` = single publisher  `2` = multi-publisher [See implementation guidance for additional detail](#publisher-count) |
-| `dinventory` | int | Indicates if the inventory for the deal is dynamic, meaning sites or applications included in the deal may update after the deal is live where:  `0` = undisclosed  `1` = inventory will NOT update once the deal goes live  `2` = inventory where this deal may run is updated dynamically.   [See implementation guidance for additional detail](#dynamic-inventory) |
+| `wseat` | string array, recommended | Allowed list of buyer seats (e.g., advertisers, agencies) allowed to bid on this impression. <br /><br />IDs of seats and knowledge of the buyer's customers to which they refer must be coordinated between bidders and the exchange <i>a priori</i>. <br /><br />At most, only one of `wseat` and `bseat` should be used in the same request. Omission of both implies no seat restrictions. |
+| `bseat` | string array | Block list of buyer seats (e.g., advertisers, agencies) restricted from bidding on this impression. IDs of seats and knowledge of the buyer's customers to which they refer must be coordinated between bidders and the exchange <i>a priori</i>. <br /><br />At most, only one of `wseat` and `bseat` should be used in the same request. Omission of both implies no seat restrictions.|
+| `adtypes` | int array | The format of the ad creative(s) supported by the inventory in the deal:<br /> `1` = Banner<br /> `2` = Video<br /> `3` = Audio<br /> `4` = Native<br /><br />If this is empty or missing, the deal is assumed to apply to all types of ad creative. |
+| `auxdata` | int | Indicates if there is non-publisher data (i.e. a non-publisher data layer) applied in this package with an associated fee where:<br /> `0` = undisclosed<br /> `1` = yes, at start of deal and will not be modified<br /> `2` = yes and subject to change after start of deal<br /> `3` = no and will not be modified<br /> `4` = no and subject to change after start of deal<br /><br />[See implementation guidance for additional detail](#auxiliary-data) |
+| `pubcount` | int | Indicates if there is more than one publishing company:<br /> `0` = undisclosed<br /> `1` = single publisher<br /> `2` = multi-publisher<br />[See implementation guidance for additional detail](#publisher-count) |
+| `dinventory` | int | Indicates if the inventory for the deal is dynamic, meaning sites or applications included in the deal may update after the deal is live where:<br /> `0` = undisclosed<br /> `1` = inventory will NOT update once the deal goes live<br /> `2` = inventory where this deal may run is updated dynamically. <br /><br />[See implementation guidance for additional detail](#dynamic-inventory) |
 | `terms` | object, **required** | Terms of the deal. See [Object: Terms](#object-terms) for additional detail |
-| `inventory` | object | Information about the inventory included in the deal. This object should only be included when the deal is for a static set of sites or applications (`dinventory=1`).   See [Object: Inventory](#object-inventory) for additional detail |
-| `curation` | object | Information about the curation package if applicable.   See [Object: Curation](#object-curation) for additional detail. |
+| `inventory` | object | Information about the inventory included in the deal. This object should only be included when the deal is for a static set of sites or applications (`dinventory=1`). <br /><br />See [Object: Inventory](#object-inventory) for additional detail |
+| `curation` | object | Information about the curation package if applicable. <br /><br />See [Object: Curation](#object-curation) for additional detail. |
 | `ext` | object | Placeholder for deal-specific extensions |
 
 ## Object: Terms
@@ -86,12 +88,12 @@ An HTTP POST endpoint implemented by the receiving system to accept data pushed 
 | `startdate` | string | UTC timestamp in seconds in ISO-8601 of when the deal starts |
 | `enddate` | string | UTC timestamp in seconds in ISO-8601 of when the deal ends. Evergreen or always on deals should leave this field blank. |
 | `countries` | string array | An array of country codes in which the deal is available, where country code is a string using ISO-3166-3. If this is empty or missing, the deal is assumed to apply to all countries. |
-| `dealfloor` | float | Minimum bid for impressions for this deal expressed in CPM. Unless `pricetype` is Fixed, this should be used as guidance to buyers.    [See Implementation Guidance for additional detail](#price-and-floor-guidance) |
+| `dealfloor` | float | Minimum bid for impressions for this deal expressed in CPM. Unless `pricetype` is Fixed, this should be used as guidance to buyers. <br /><br /> [See Implementation Guidance for additional detail](#price-and-floor-guidance) |
 | `cur` | string; default "USD" | Bid currency using ISO-4217 alpha codes. |
 | `guar` | int | Indicates that the deal is of type guaranteed and the bidder must bid on the deal, where 0 = not a guaranteed deal, 1 = guaranteed deal. |
-| `pricetype` | int, default 2 | Deal Price Type where:  `0` = Dynamic (ie. auction type will be provided by `request.at` attribute in OpenRTB Bid Request)  `1` = First Price  `2` = Second Price Plus  `3` = Fixed Price Exchange-specific auction types can be defined using values 500 and greater. |
+| `pricetype` | int, default 2 | Deal Price Type where:<br /> `0` = Dynamic (ie. auction type will be provided by `request.at` attribute in OpenRTB Bid Request)<br /> `1` = First Price<br /> `2` = Second Price Plus<br /> `3` = Fixed Price<br />Exchange-specific auction types can be defined using values 500 and greater. |
 | `units` | int | Number of units (impressions) over the specified start and end date of the deal. If the deal is guaranteed, this number should be provided. If the deal is not guaranteed this may be omitted. |
-| `totalcost` | float | The total cost over the specified start and end date of the deal. If the deal is guaranteed, this value should be provided. If the deal is not guaranteed this may be omitted.    [See Implementation Guidance for additional detail](#price-and-floor-guidance) |
+| `totalcost` | float | The total cost over the specified start and end date of the deal. If the deal is guaranteed, this value should be provided. If the deal is not guaranteed this may be omitted. <br /><br /> [See Implementation Guidance for additional detail](#price-and-floor-guidance) |
 | `ext` | object | Placeholder for deal-specific extensions |
 
 ## Object: Inventory
@@ -100,11 +102,11 @@ Attributes in Inventory objects are meant to be an overview of the kinds of ads 
 
 | Attribute | Type | Description |
 |-----------|------|-------------|
-| `inclinventory` | integer array | High-level information about the kind of inventory included in the deal:  `1` = site  `2` = app  `3` = dooh  `4` = audio  `5` = endemic  `6` = other    If this is empty or missing, the deal is assumed to apply to all types of inventory |
+| `inclinventory` | integer array | High-level information about the kind of inventory included in the deal:<br /> `1` = site<br /> `2` = app<br /> `3` = dooh<br /> `4` = audio<br /> `5` = endemic<br /> `6` = other<br /> <br /><br />If this is empty or missing, the deal is assumed to apply to all types of inventory |
 | `devicetype` | integer array | The general type of device. Refer to List: [Device Type](https://github.com/InteractiveAdvertisingBureau/AdCOM/blob/main/AdCOM%20v1.0%20FINAL.md#list--device-types-) in AdCOM 1.0 |
-| `sellerids` | string array | The identifier associated with the seller or reseller account within the advertising system. If used, the values in this attribute must contain the same value used in transactions (i.e. OpenRTB bid requests) in the field specified by the SSP/exchange.   An empty list implies the deal may runs across all sellers.   Typically, in OpenRTB, this is `publisher.id`.   For OpenDirect it is typically the publisher's organization ID. Should be limited to 64 characters in length. |
-| `sitedomains` | string array | An array containing one or more site domain(s).   An empty list implies the deal may run across many unspecified site domain(s).|
-| `appbundles` | string array | An array containing one or more bundle/package name(s) of the app.   An empty list implies the deal may run across many unspecified bundles/package(s) |
+| `sellerids` | string array | The identifier associated with the seller or reseller account within the advertising system. If used, the values in this attribute must contain the same value used in transactions (i.e. OpenRTB bid requests) in the field specified by the SSP/exchange. <br /><br />An empty list implies the deal may runs across all sellers. <br /><br />Typically, in OpenRTB, this is `publisher.id`. <br /><br />For OpenDirect it is typically the publisher's organization ID. Should be limited to 64 characters in length. |
+| `sitedomains` | string array | An array containing one or more site domain(s). <br /><br />An empty list implies the deal may run across many unspecified site domain(s).|
+| `appbundles` | string array | An array containing one or more bundle/package name(s) of the app. <br /><br />An empty list implies the deal may run across many unspecified bundles/package(s) |
 | `cat` | string array | Array of IAB Tech Lab content categories included in the deal. The taxonomy to be used is defined by the cattax field. |
 | `cattax` | integer | The taxonomy in use for the cat attribute. Refer to [List: Category Taxonomies](https://github.com/InteractiveAdvertisingBureau/AdCOM/blob/main/AdCOM%20v1.0%20FINAL.md#list_categorytaxonomies). |
 | `ext` | object | Placeholder for deal-specific extensions |
@@ -118,7 +120,7 @@ Information about the selection and organization of inventory using technology a
 |-----------|------|-------------|
 | `curator` | string | Canonical domain of the business entity that did the packaging of inventory, technology and/or data. Most often, this will be the seller of the deal. |
 | `cdealid` | string | Unique identifier for the deal in the Curators namespace. |
-| `curfeetype` | int | Fee type being applied for curation of the deal:  `0` = undisclosed  `1` = percentage of spend  `2` = flat fee  `3` = CPM  `4` = no fee is paid for curation services  [See Implementation Guidance for additional detail](#curation-fee) |
+| `curfeetype` | int | Fee type being applied for curation of the deal:<br /> `0` = undisclosed<br /> `1` = percentage of spend<br /> `2` = flat fee<br /> `3` = CPM<br /> `4` = no fee is paid for curation services<br /><br />[See Implementation Guidance for additional detail](#curation-fee) |
 | `ext` | object | Placeholder for deal-specific extensions |
 
 ---
@@ -139,12 +141,12 @@ Information about the status of the deal in the buying system at a seat level.
 
 ## Object: BuyerStatus
 
-Information about the status of the deal at a seat level in the buying system.
+Information about the status of the deal at a seat level in the buying system. 
 
 | Attribute | Type | Description |
 |-----------|------|-------------|
 | `buyerseatid` | string | Seat ID in the buying system that the response refers to |
-| `status` | int | Status of the deal in the buying system:  `0` = pending approval  `1` = buyer has approved (ie. non PG deal is ready for bid requests)  `2` = buyer has rejected  `3` = ready to serve (ie. deal is in a campaign - ready to receive bid requests, relevant especially for PG deals)  `4` = active (i.e. deal is actively serving impressions)  `5` = paused  `6` = complete (ie. buying system shows deal has completed)|
+| `status` | int | Status of the deal in the buying system:<br /> `0` = pending approval<br /> `1` = buyer has approved (ie. non PG deal is ready for bid requests)<br /> `2` = buyer has rejected<br /> `3` = ready to serve (ie. deal is in a campaign - ready to receive bid requests, relevant especially for PG deals)<br /> `4` = active (i.e. deal is actively serving impressions)<br /> `5` = paused<br /> `6` = complete (ie. buying system shows deal has completed)|
 | `ext` | object | Placeholder for deal-specific extensions |
 
 ---
@@ -169,7 +171,7 @@ Supply Chain validation should always be done using Object: Supply Chain from Op
 
 To send information about a new deal, the origin system will send a PUSH request to the receiving system partner's API endpoint.
 
-Once a deal has been sent by the origin system to the receiving system, it may query the endpoint setup by the receiving system for information about the status of the Deal.
+Once a deal has been sent by the origin system to the receiving system, it may query the endpoint setup by the receiving system for information about the status of the Deal.  
 
 Implementers may choose to accept incoming webhooks to their API endpoints for events. Please discuss this feature and support with your chosen integration partners.
 

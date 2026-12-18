@@ -1,5 +1,5 @@
 ---
-title: "demand chain object 1.0"
+title: "DemandChain Object 1.0"
 description: "Visualizes all buyer-side entities involved in the purchase of ad creatives, enhancing transparency on the buy-side."
 ---
 Released March 2021

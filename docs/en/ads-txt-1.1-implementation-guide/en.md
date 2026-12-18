@@ -1,5 +1,5 @@
 ---
-title: "ads.txt 1.1 implementation guide"
+title: "ads.txt 1.1 Implementation Guide"
 description: "A practical guide for implementing ads.txt. It comprehensively covers technical implementation methods and operational best practices."
 ---
 Released August 2022
