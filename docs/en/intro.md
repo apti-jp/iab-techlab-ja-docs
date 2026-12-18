@@ -42,7 +42,7 @@ This site collects IAB Tech Lab specifications in their original English and in 
 
 #### Agentic
 - **Agentic RTB Framework 1.0** - A specification for using agent-driven containers in OpenRTB and digital advertising
-- **Deal Sync API Specification** - An API specification for synchronizing deal information between buy-side and sell-side platforms
+- **Deals API 1.0** - An API specification for synchronizing deal information between buy-side and sell-side platforms
 
 ---
 

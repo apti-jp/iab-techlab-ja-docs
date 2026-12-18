@@ -48,7 +48,7 @@ IAB Tech Lab が提供する各種仕様の日本語訳および英語版をま�
 
 #### Agentic
 - **Agentic RTB Framework 1.0** - OpenRTB およびデジタル広告におけるエージェント駆動型コンテナの使用に関する仕様
-- **Deal Sync API Specification** - バイサイドとセルサイドのプラットフォーム間でディール情報を同期するための API 仕様
+- **Deals API 1.0** - バイサイドとセルサイドのプラットフォーム間でディール情報を同期するための API 仕様
 
 ---
 
