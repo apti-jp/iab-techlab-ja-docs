@@ -55,12 +55,20 @@
             "group": "AAMP",
             "pages": [
               "docs/ja/aamp-overview",
-              "docs/ja/openproposal-1.0",
+              {
+                "group": "OpenProposal",
+                "pages": [
+                  "docs/ja/openproposal-1.0",
+                  "docs/ja/openproposal-1.0-changelog",
+                  "docs/ja/openproposal-1.0-open-questions"
+                ]
+              },
               "docs/ja/agentic-rtb-framework-1.0/ja",
               "docs/ja/deal-api-1.0",
               {
                 "group": "Agentic Audiences",
                 "pages": [
+                  "docs/ja/agentic-audiences-systems-and-models",
                   "docs/ja/agentic-audiences-embedding-exchange",
                   "docs/ja/agentic-audiences-embedding-taxonomy"
                 ]
@@ -111,12 +119,20 @@
             "group": "AAMP",
             "pages": [
               "docs/en/aamp-overview",
-              "docs/en/openproposal-1.0",
+              {
+                "group": "OpenProposal",
+                "pages": [
+                  "docs/en/openproposal-1.0",
+                  "docs/en/openproposal-1.0-changelog",
+                  "docs/en/openproposal-1.0-open-questions"
+                ]
+              },
               "docs/en/agentic-rtb-framework-1.0/en",
               "docs/en/deal-api-1.0",
               {
                 "group": "Agentic Audiences",
                 "pages": [
+                  "docs/en/agentic-audiences-systems-and-models",
                   "docs/en/agentic-audiences-embedding-exchange",
                   "docs/en/agentic-audiences-embedding-taxonomy"
                 ]

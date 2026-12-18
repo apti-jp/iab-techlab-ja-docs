@@ -10,7 +10,7 @@ description: "AAMP 3.0 の中核オブジェクト。何が売買されるのか
 |------|------|
 | 翻訳 | Advertisers and Publishers Transparency Initiative (APTI) |
 | 原著者 | IAB Technology Laboratory (IAB Tech Lab) |
-| 原文 | [OpenProposal — Object Model Specification, Version 1.0](https://github.com/IABTechLab/OpenProposal/blob/v1.0/spec/openproposal-3.0.md) |
+| 原文 | [OpenProposal — Object Model Specification, Version 1.0](https://github.com/IABTechLab/OpenProposal/blob/e025a7e/spec/openproposal-3.0.md) |
 | ライセンス | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
 ※この翻訳は、IAB Tech Lab による公式なものではありません。翻訳の正確性については翻訳者が責任を負います。
@@ -1167,7 +1167,7 @@ ExternalReference:
 | `ooh.slots_per_loop` | Settable | OPTIONAL | デジタル。settable（§ 3.2）で、`value` は整数。ループする各スクリーンにおける 1 ループあたりのスロット数で、`ooh.sov_basis` が `loop` の場合に使います。1 時間あたりの再生回数 = `slots_per_loop` × 3600 / ループ長（秒） |
 | `ooh.delivery_counting` | Object | デジタルのラインでは REQUIRED | デジタル。seller-set。再生の数え方: `{ play_tolerance_ms?, partial_play_credit? }`。ラインがインプレッションを数える場合、各スクリーンの乗数は `measurement.invoiced_on` が指定する測定オプションから得ます |
 | `ooh.frames` | Array[String] | OPTIONAL | seller-set。`seller_allocated` のラインでセラーが割り当てる `frame` ID（§ 5.2.1）。名前の付いたデータソース（SPACE、Geopath、Route、MOVE、オーナーのリスト）から取り、OpenDirect の `inventory.frames` と同じです。通常はディール後に書き込まれ、`record_digest` の対象外です（§ 4.1.5） |
-| `ooh.serving_mode` | Enum | OPTIONAL、デフォルト `scheduled` | デジタル。`scheduled`（オーナーのスケジューラーがプレーヤーに再生をプッシュする）\| `dai` |
+| `ooh.serving_mode` | Enum | OPTIONAL、デフォルト `scheduled` | デジタル。seller-set。`scheduled`（オーナーのスケジューラーがプレーヤーに再生をプッシュする）\| `dai` |
 
 **OOH におけるコアフィールドの読み方.**
 
