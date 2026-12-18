@@ -2,7 +2,9 @@
   "theme": "mint",
   "name": "IAB Tech Lab Docs",
   "favicon": "/favicon.svg",
-  "colors": { "primary": "#0B5FFF" },
+  "colors": {
+    "primary": "#0B5FFF"
+  },
   "redirects": [
     {
       "source": "/",
@@ -14,6 +16,12 @@
       {
         "tab": "Japanese",
         "groups": [
+          {
+            "group": "はじめに",
+            "pages": [
+              "docs/intro"
+            ]
+          },
           {
             "group": "Ads.txt / App-ads.txt",
             "pages": [
@@ -32,11 +40,16 @@
           },
           {
             "group": "Supply Side Transparency",
-            "pages": ["docs/ja/sellers-json", "docs/ja/supply-chain-object"]
+            "pages": [
+              "docs/ja/sellers-json",
+              "docs/ja/supply-chain-object"
+            ]
           },
           {
             "group": "OpenRTB",
-            "pages": ["docs/ja/openrtb-3.0/ja"]
+            "pages": [
+              "docs/ja/openrtb-3.0/ja"
+            ]
           },
           {
             "group": "Agentic",
@@ -50,6 +63,12 @@
       {
         "tab": "English",
         "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "docs/en/intro"
+            ]
+          },
           {
             "group": "Ads.txt / App-ads.txt",
             "pages": [
@@ -68,11 +87,16 @@
           },
           {
             "group": "Supply Side Transparency",
-            "pages": ["docs/en/sellers-json", "docs/en/supply-chain-object"]
+            "pages": [
+              "docs/en/sellers-json",
+              "docs/en/supply-chain-object"
+            ]
           },
           {
             "group": "OpenRTB",
-            "pages": ["docs/en/openrtb-3.0/en"]
+            "pages": [
+              "docs/en/openrtb-3.0/en"
+            ]
           },
           {
             "group": "Agentic",

@@ -1,6 +1,6 @@
 ---
-title: "supply chain object"
-description: "OpenRTB SupplyChain object specification"
+title: "SupplyChain Object"
+description: "OpenRTB SupplyChain オブジェクトの仕様。入札リクエストに関与するすべての販売者・仲介者を可視化し、サプライチェーンの透明性を高めます。"
 ---
 # このドキュメントについて
 

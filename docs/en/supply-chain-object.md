@@ -1,6 +1,6 @@
 ---
-title: "supply chain object"
-description: "OpenRTB SupplyChain object specification"
+title: "SupplyChain Object"
+description: "OpenRTB SupplyChain object specification. It makes visible all sellers and intermediaries involved in a bid request, enhancing supply chain transparency."
 ---
 OpenRTB SupplyChain object
 

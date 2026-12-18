@@ -1,5 +1,5 @@
 ---
-title: "ctv app-ads explainer guide"
+title: "CTV app-ads.txt Explainer Guide"
 description: "An explainer guide for ads.txt & app-ads.txt guidance for inventory sharing in CTV/OTT environments."
 ---
 ads.txt & app-ads.txt: Guidance for Inventory Sharing
