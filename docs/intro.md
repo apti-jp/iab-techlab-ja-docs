@@ -55,6 +55,9 @@ IAB Tech Lab が提供する各種仕様の日本語訳および英語版をま�
 - **Agentic Audiences システムとモデル** - Agentic Audiences のエンドツーエンドのアーキテクチャ
 - **Agentic Audiences Embedding Exchange（Draft v0.1）** - エージェント間でコンテキスト埋め込みを交換するためのワイヤーフォーマット
 - **Agentic Audiences Embedding Taxonomy（Draft v0.1）** - Agentic Audiences で交換される埋め込みの分類体系
+- **Agentic Direct**（リファレンス実装） - OpenDirect v2.1 向けの A2A と MCP によるオーケストレーション
+- **Buyer Agent / Seller Agent**（リファレンス実装） - AAMP のリファレンス実装のバイヤー／セラーエージェントと、そのアーキテクチャの概要
+- **Registry Agent**（サンプル） - Tech Lab の Agent Registry を使うエージェントのサンプル
 
 ---
 

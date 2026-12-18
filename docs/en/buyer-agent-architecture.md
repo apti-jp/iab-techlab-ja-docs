@@ -1,0 +1,157 @@
+---
+title: "Buyer Agent Architecture Overview"
+sidebarTitle: "Buyer Agent Architecture"
+description: "The layers of the AAMP buyer agent: FastAPI service, CrewAI flow engine and agent hierarchy, and MCP/A2A/OpenDirect protocol clients."
+---
+
+> **Source:** [architecture/overview.md](https://github.com/IABTechLab/buyer-agent/blob/2067b3c/docs/architecture/overview.md) in the [Buyer Agent](https://github.com/IABTechLab/buyer-agent) repository, an AAMP reference implementation by IAB Tech Lab, licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Links to pages not carried on this site go to the [published Buyer Agent documentation](https://iabtechlab.github.io/buyer-agent/).
+
+
+The buyer agent is a multi-layer system that combines a FastAPI service layer with CrewAI agent orchestration and an [OpenDirect](https://iabtechlab.com/standards/opendirect/) protocol client.
+
+The architecture separates concerns into three layers: an HTTP API that accepts campaign briefs and exposes status, a flow engine that orchestrates the buying process through well-defined states, and a set of protocol clients that talk to seller agents. This separation means you can change how the buyer communicates with sellers (MCP, A2A, or REST) without touching the flow logic, and you can extend the flow without modifying the API surface.
+
+## System Architecture
+
+```mermaid
+graph TB
+    User["User / Campaign Manager"]
+
+    subgraph BuyerAgent["Ad Buyer Agent"]
+        API["FastAPI API Layer<br/>(port 8001)"]
+        Flow["CrewAI Flow Engine<br/>(DealBookingFlow)"]
+
+        subgraph Agents["CrewAI Agent Hierarchy"]
+            Portfolio["Portfolio Manager Agent<br/>(budget allocation)"]
+            Branding["Branding Specialist<br/>(display/video)"]
+            CTV["CTV Specialist<br/>(streaming)"]
+            Mobile["Mobile Specialist<br/>(app inventory)"]
+            Performance["Performance Specialist<br/>(remarketing)"]
+        end
+
+        subgraph Clients["Protocol Clients"]
+            Unified["UnifiedClient<br/>(protocol switch)"]
+            MCPClient["IABMCPClient<br/>(MCP SDK / SSE)"]
+            A2AClient["A2AClient<br/>(JSON-RPC 2.0)"]
+            ODClient["OpenDirect Client<br/>(httpx)"]
+        end
+
+        State["Flow State<br/>(BookingState)"]
+    end
+
+    subgraph SellerAgent["Seller Agent"]
+        SellerMCP["MCP Server<br/>(/mcp/sse)"]
+        SellerA2A["A2A Server<br/>(/a2a/*/jsonrpc)"]
+        SellerAPI["OpenDirect 2.1 API"]
+        Catalog["Product Catalog"]
+        Booking["Booking Engine"]
+    end
+
+    User -->|"campaign brief"| API
+    API -->|"background task"| Flow
+    Flow --> Portfolio
+    Portfolio -->|"channel budgets"| Branding
+    Portfolio -->|"channel budgets"| CTV
+    Portfolio -->|"channel budgets"| Mobile
+    Portfolio -->|"channel budgets"| Performance
+    Branding --> Unified
+    CTV --> Unified
+    Mobile --> Unified
+    Performance --> Unified
+    Unified -->|"structured tools"| MCPClient
+    Unified -->|"natural language"| A2AClient
+    MCPClient -->|"MCP / SSE"| SellerMCP
+    A2AClient -->|"JSON-RPC"| SellerA2A
+    SellerMCP --> Catalog
+    SellerMCP --> Booking
+    SellerA2A --> Catalog
+    SellerA2A --> Booking
+    Flow --> State
+    ODClient -->|"OpenDirect HTTP"| SellerAPI
+    SellerAPI --> Catalog
+    SellerAPI --> Booking
+    API -->|"status / results"| User
+```
+
+## Architecture at a Glance
+
+The Architecture section covers these topics:
+
+| Topic | What It Covers |
+|-------|---------------|
+| **[Agent Hierarchy](https://iabtechlab.github.io/buyer-agent/architecture/agent-hierarchy/)** | Three-level agent structure: portfolio manager, channel specialists, and tool-level agents |
+| **[Booking Flow](https://iabtechlab.github.io/buyer-agent/architecture/booking-flow/)** | Detailed sequence diagram of the DealBookingFlow — the campaign-level orchestration |
+| **[Order State Machine](https://iabtechlab.github.io/buyer-agent/state-machines/order-lifecycle/)** | 12 deal states and 9 campaign states with guard conditions and audit trail |
+| **[Event Bus](https://iabtechlab.github.io/buyer-agent/event-bus/overview/)** | 38 event types providing structured observability across all flows |
+| **[Deal Store](https://iabtechlab.github.io/buyer-agent/architecture/deal-store/)** | Synchronous SQLite persistence for deal lifecycle, negotiation history, and audit trail |
+| **[Storage Layer](https://iabtechlab.github.io/buyer-agent/architecture/storage-backends/)** | The SQLite-backed domain stores that persist all buyer state |
+| **[Models](https://iabtechlab.github.io/buyer-agent/architecture/models/)** | Pydantic data models for API requests, flow state, and deal records |
+| **[Tools Reference](https://iabtechlab.github.io/buyer-agent/architecture/tools/)** | CrewAI tools available to agents for research, booking, and negotiation |
+
+### The Flow Entry Point
+
+The buyer has one canonical flow entry point: **DealBookingFlow** (campaign flow). It starts from a campaign brief. The portfolio manager allocates budget across channels, channel specialists research inventory in parallel, recommendations are built and approved, then deals are booked through the multi-seller orchestrator. Single, targeted deals can be executed directly against the `DealsClient` quote-then-book API without the flow.
+
+## Component Summary
+
+| Component | Role | Key File |
+|-----------|------|----------|
+| **FastAPI API** | HTTP endpoints, authentication, job management | `interfaces/api/main.py` |
+| **DealBookingFlow** | Event-driven CrewAI flow orchestrating the full booking lifecycle | `flows/deal_booking_flow.py` |
+| **Portfolio Manager Agent** | Allocates budget across channels based on objectives | `crews/portfolio_crew.py` |
+| **Channel Specialist Agents** | Research inventory and build recommendations per channel | `crews/channel_crews.py` |
+| **UnifiedClient** | Protocol-switching client for MCP and A2A seller communication | `clients/unified_client.py` |
+| **IABMCPClient** | MCP SDK client with Streamable HTTP transport | `clients/mcp_client.py` |
+| **A2AClient** | JSON-RPC 2.0 client for conversational agent-to-agent requests | `clients/a2a_client.py` |
+| **OpenDirectClient** | Async HTTP client for IAB OpenDirect 2.1 seller APIs | `clients/opendirect_client.py` |
+| **NegotiationClient** | Multi-turn price negotiation with seller agents | `negotiation/client.py` |
+| **BookingState** | Pydantic state model tracking the full flow lifecycle | `models/flow_state.py` |
+| **Settings** | Environment-based configuration via pydantic-settings | `config/settings.py` |
+
+## Seller Communication Protocols
+
+The buyer communicates with seller agents through three protocols, managed by the `UnifiedClient`:
+
+```
+CrewAI Tools --> UnifiedClient --> IABMCPClient --> Seller MCP Server (/mcp/sse) --> Seller Tools
+CrewAI Tools --> UnifiedClient --> A2AClient   --> Seller A2A Server (/a2a/*/jsonrpc) --> NL Processing --> Seller Tools
+Human        --> REST API      --> Buyer Agent  --> (MCP or A2A) --> Seller Agent
+```
+
+| Protocol | Transport | Use Case |
+|----------|-----------|----------|
+| **MCP** | Streamable HTTP (SSE) | Automated workflows — structured tool calls, deterministic |
+| **A2A** | JSON-RPC 2.0 | Discovery and negotiation — natural language, multi-turn |
+| **REST** | Standard HTTP | Operator dashboards and legacy integration |
+
+MCP is the default. The `UnifiedClient` can switch protocols per-request or operate in dual-protocol mode via `connect_both()`.
+
+See [Protocol Overview](https://iabtechlab.github.io/buyer-agent/api/protocols/) for full details.
+
+## Full Ecosystem
+
+```mermaid
+graph LR
+    CM["Campaign Manager"]
+    Buyer["Ad Buyer Agent<br/>(port 8001)"]
+    Seller["Ad Seller Agent<br/>(port 8000)"]
+    Pub["Publisher Inventory"]
+
+    CM -->|"brief + approve"| Buyer
+    Buyer -->|"MCP / A2A / OpenDirect"| Seller
+    Seller -->|"catalog + booking"| Pub
+    Seller -->|"results + confirmations"| Buyer
+    Buyer -->|"status + booked lines"| CM
+```
+
+The buyer agent acts as an automated media buyer. It receives campaign requirements from a user or campaign manager, uses AI agents to plan and research, negotiates pricing for eligible buyer tiers, and executes deals against one or more seller agents using MCP (primary), A2A (conversational), or OpenDirect 2.1 REST (legacy).
+
+See also: [Seller Agent Architecture](/docs/en/seller-agent-architecture)
+
+## Related
+
+- [Booking Flow](https://iabtechlab.github.io/buyer-agent/architecture/booking-flow/) — detailed sequence diagram of the campaign-level DealBookingFlow
+- [Order State Machine](https://iabtechlab.github.io/buyer-agent/state-machines/order-lifecycle/) — deal and campaign lifecycle enforcement
+- [Event Bus](https://iabtechlab.github.io/buyer-agent/event-bus/overview/) — structured observability across all flows
+- [Models](https://iabtechlab.github.io/buyer-agent/architecture/models/) — data model reference
+- [Seller Agent Integration](https://iabtechlab.github.io/buyer-agent/integration/seller-agent/)
