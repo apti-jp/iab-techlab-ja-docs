@@ -44,6 +44,10 @@
               "docs/ja/agentic-rtb-framework-1.0/ja",
               "docs/ja/deal-api-1.0"
             ]
+          },
+          {
+            "group": "AAMP",
+            "pages": ["docs/ja/openproposal-1.0"]
           }
         ]
       },
@@ -80,6 +84,10 @@
               "docs/en/agentic-rtb-framework-1.0/en",
               "docs/en/deal-api-1.0"
             ]
+          },
+          {
+            "group": "AAMP",
+            "pages": ["docs/en/openproposal-1.0"]
           }
         ]
       }
