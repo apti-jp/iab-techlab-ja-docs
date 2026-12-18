@@ -46,12 +46,13 @@ IAB Tech Lab が提供する各種仕様の日本語訳および英語版をま�
 - **ads.txt 1.1 Implementation Guide** - ads.txt の実装ガイド
 - **CTV App Ads Explainer Guide** - CTV（コネクテッドTV）アプリにおける ads.txt の解説ガイド
 
-#### Agentic
+#### AAMP（Agentic Advertising Management Protocols）
+- **AAMP 概要** - IAB Tech Lab のエージェント関連の取り組み（AAMP）の全体像と、各リポジトリの位置づけ
+- **OpenProposal 1.0** - AAMP 3.0 の中核オブジェクト。何が売買されるのかを、ブリーフから拘束力のある取引条件まで、購入側エージェントが解析・評価できる形で記述する仕様
 - **Agentic RTB Framework 1.0** - OpenRTB およびデジタル広告におけるエージェント駆動型コンテナの使用に関する仕様
 - **Deals API 1.0** - バイサイドとセルサイドのプラットフォーム間でディール情報を同期するための API 仕様
-
-#### AAMP
-- **OpenProposal 1.0** - AAMP 3.0 の中核オブジェクト。何が売買されるのかを、ブリーフから拘束力のある取引条件まで、購入側エージェントが解析・評価できる形で記述する仕様
+- **Agentic Audiences Embedding Exchange（Draft v0.1）** - エージェント間でコンテキスト埋め込みを交換するためのワイヤーフォーマット
+- **Agentic Audiences Embedding Taxonomy（Draft v0.1）** - Agentic Audiences で交換される埋め込みの分類体系
 
 ---
 
