@@ -60,13 +60,13 @@ OpenRTB の実装では、すべてのトランザクションにおいて、適
 
 以下の点は、OpenRTB 仕様の基礎となる指針、基本的なルールのいくつか、およびその進化を定義しています。
 
-* OpenRTB は生きた仕様です。新しいオブジェクトや属性が追加されたり、列挙リストが拡張されたりすることはいつでもあり得るため、実装者はバージョン番号内で破損することなくこれらの種類の変更を受け入れる必要があります。[Appendix D: Versioning Policy (付録 D: バージョニングポリシー)](#appendixd_versioning) を参照してください。
+* OpenRTB は生きた仕様です。新しいオブジェクトや属性が追加されたり、列挙リストが拡張されたりすることはいつでもあり得るため、実装者はバージョン番号内で破損することなくこれらの種類の変更を受け入れる必要があります。[Appendix D: Versioning Policy (付録 D: バージョニングポリシー)](#appendix-d-versioning-policy-%E4%BB%98%E9%8C%B2-d-%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC) を参照してください。
   * たとえば、「OpenRTB 3.0」実装を持つデマンドソースは、OpenRTB 3.0 の新しいリリースなどからの、予期しない新しいフィールドや列挙リストの値も許容しなければなりません。
   * 同様に、サプライソースは新しいフィールドや列挙リストの値（新しいリリースからのものなど）を自由に送信するべきであり (SHOULD)、予期しない新しいフィールドや列挙リストの値を持つビッドレスポンスを許容しなければなりません (MUST)。
 
 * オブジェクトと属性の名前は、読みやすさとのバランスを取りつつ、意図的にコンパクトにされています。その理由は、これらの名前が平文で非常に頻繁に送信される可能性があるためです。
 
-* OpenRTB は、オブジェクトに対して特定の表現を強制しません。JSON がデフォルトの表現ですが、他の表現も使用できます。以下の [Representation (表現)](#representation) を参照してください。
+* OpenRTB は、オブジェクトに対して特定の表現を強制しません。JSON がデフォルトの表現ですが、他の表現も使用できます。以下の [Representation (表現)](#representation-%E8%A1%A8%E7%8F%BE) を参照してください。
 
 * すべての OpenRTB オブジェクトは、ベンダー固有のアプリケーションのために必要に応じて拡張できます。OpenRTB オブジェクトの拡張フィールドは、常に従属する「ext」オブジェクト内に配置しなければなりません。ほとんどの列挙リストは、示されている場合、通常 500 から始まるベンダー固有のコードを含めるように拡張することもできます。
 
@@ -128,7 +128,7 @@ OpenRTB のビッドリクエスト、ビッドレスポンス、およびイベ
 
 #### Version Headers (バージョンヘッダー) <a name="versionheaders"></a>
 
-OpenRTB バージョンは、カスタムヘッダーパラメーターを使用してビッドリクエストのヘッダーで渡されなければなりません (must)。これにより、ビッダーはリクエストの解析を試みる前に、含まれるメッセージのバージョンを認識できます。バージョニングの詳細については、[Appendix D: Versioning Policy (付録 D: バージョニングポリシー)](#appendixd_versioning) および [OpenRTB Principles (OpenRTB の原則)](#openrtb_principles) を参照してください。
+OpenRTB バージョンは、カスタムヘッダーパラメーターを使用してビッドリクエストのヘッダーで渡されなければなりません (must)。これにより、ビッダーはリクエストの解析を試みる前に、含まれるメッセージのバージョンを認識できます。バージョニングの詳細については、[Appendix D: Versioning Policy (付録 D: バージョニングポリシー)](#appendix-d-versioning-policy-%E4%BB%98%E9%8C%B2-d-%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%8B%E3%83%B3%E3%82%B0%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC) および [OpenRTB Principles (OpenRTB の原則)](#openrtb-principles-openrtb-%E3%81%AE%E5%8E%9F%E5%89%87) を参照してください。
 
 `x-openrtb-version: 3.0`
 
@@ -177,7 +177,7 @@ JSON (JavaScript Object Notation) は、ビッドリクエストおよびビッ�
 
 トランザクションレイヤーは、OpenRTB を構成するリアルタイムビディングプロトコルの中心です。これは、エクスチェンジとそのビッダー、より一般的にはサプライチェーン仲介者とその統合されたデマンドソースとの間の商取引プロトコルを定義します。
 
-詳細については、このドキュメントの「[SPECIFICATION (仕様)](#specification)」セクションを参照してください。
+詳細については、このドキュメントの「[SPECIFICATION (仕様)](#specification-%E4%BB%95%E6%A7%98)」セクションを参照してください。
 
 ### Layer-4:  Domain (レイヤー 4: ドメイン) <a name="layer4_domain"></a>
 
@@ -213,8 +213,8 @@ OpenRTB の場合、[Advertising Common Object Model (AdCOM)](https://github.com
 | `ver` | string | レイヤー 3 OpenRTB 仕様のバージョン（例："3.0"）。 |
 | `domainspec` | string; default "adcom" | 販売アイテム、ビッドに関連付けられたメディアなどを定義するために使用されるレイヤー 4 ドメインモデルの識別子。 |
 | `domainver` | string; required | `domainspec` 属性で参照されるレイヤー 4 ドメインモデルの仕様バージョン。 |
-| `request` | object; required * | ビッドリクエストコンテナ。 * リクエストペイロードの場合のみ必須。[Object: Request (Request オブジェクト)](#object_request) を参照。 |
-| `response` | object; required * | ビッドレスポンスコンテナ。 * レスポンスペイロードの場合のみ必須。[Object: Response (Response オブジェクト)](#object_response) を参照。 |
+| `request` | object; required * | ビッドリクエストコンテナ。 * リクエストペイロードの場合のみ必須。[Object: Request (Request オブジェクト)](#object-request-request-%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88) を参照。 |
+| `response` | object; required * | ビッドレスポンスコンテナ。 * レスポンスペイロードの場合のみ必須。[Object: Response (Response オブジェクト)](#object-response-response-%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88) を参照。 |
 
 
 これらの属性の一部はオプションです。たとえば、`ver` 属性は、このペイロードが準拠する OpenRTB 仕様のバージョンを示します。これは、HTTP ヘッダーを介してレイヤー 1 でも伝達されます。ここでの有用性は、ランタイムトランザクションのコンテキスト外でペイロードをより自己文書化することにより、診断を支援することです。
@@ -240,9 +240,9 @@ OpenRTB の場合、[Advertising Common Object Model (AdCOM)](https://github.com
 | `cur` | string array; default ["USD"] | このビッドリクエストに対するビッドの受け入れ通貨の配列。ISO-4217 アルファコードを使用します。エクスチェンジが複数の通貨を受け入れる場合に推奨されます。省略された場合、単一通貨の "USD" が想定されます。 |
 | `seat` | string array | このアイテムに入札するためのバイヤーシート (buyer seats) の制限リスト。バイヤーの顧客とそのシート ID に関する知識は、事前に関係者間で調整する必要があります。省略は制限なしを意味します。 |
 | `wseat` | integer; default 1 | `seat` 配列の制限解釈を決定するフラグ。0 = ブロックリスト、1 = 許可リスト。 |
-| `cdata` | string | エクスチェンジによってサポートされている場合、ビッダーがエクスチェンジのクッキー（[Object: Response (Response オブジェクト)](#object_response) の `cdata` を参照）に設定されたデータを取得できるようにします。文字列は base85 のクッキーセーフな文字でなければなりません。 |
-| `source` | object | インベントリソースおよび最終決定を行うエンティティに関するデータを提供する `Source` オブジェクト。[Object: Source (Source オブジェクト)](#object_source) を参照。 |
-| `item` | object array; required | 販売のために提供される商品のセットを構成する `Item` オブジェクト（少なくとも 1 つ）の配列。[Object: Item (Item オブジェクト)](#object_item) を参照。 |
+| `cdata` | string | エクスチェンジによってサポートされている場合、ビッダーがエクスチェンジのクッキー（[Object: Response (Response オブジェクト)](#object-response-response-%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88) の `cdata` を参照）に設定されたデータを取得できるようにします。文字列は base85 のクッキーセーフな文字でなければなりません。 |
+| `source` | object | インベントリソースおよび最終決定を行うエンティティに関するデータを提供する `Source` オブジェクト。[Object: Source (Source オブジェクト)](#object-source-source-%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88) を参照。 |
+| `item` | object array; required | 販売のために提供される商品のセットを構成する `Item` オブジェクト（少なくとも 1 つ）の配列。[Object: Item (Item オブジェクト)](#object-item-item-%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88) を参照。 |
 | `package` | integer | ロードブロッキングをサポートするために、提供されたアイテムがコンテキスト内のすべての利用可能なアイテム（例：Web ページ上のすべてのインプレッション、プレ/ミッド/ポストロールなどのすべてのビデオスポット）を表していることをエクスチェンジが確認できるかどうかを示すフラグ。0 = いいえ、1 = はい。 |
 | `context` | object; recommended | `openrtb.domainspec` および `openrtb.domainver` で参照される仕様とバージョンに準拠する、提供されるアイテムのコンテキストを提供するレイヤー 4 ドメインオブジェクト構造。AdCOM v1.x の場合、ここで許可されるオブジェクト（すべてオプション）は、`DistributionChannel` サブタイプ（つまり、`Site`、`App`、または `Dooh`）の 1 つ、`User`、`Device`、`Regs`、`Restrictions`、および AdCOM で指定されているこれらに従属するオブジェクトです。 |
 | `ext` | object | オプションのエクスチェンジ固有の拡張。 |
@@ -258,10 +258,10 @@ OpenRTB の場合、[Advertising Common Object Model (AdCOM)](https://github.com
 | --- | --- | --- |
 | `tid` | string; recommended | このトランザクションのサプライチェーン全体のすべての参加者間で共通でなければならないトランザクション ID。これは、ヘッダービディングまたは同様のパブリッシャー中心のブロードキャストシナリオにおけるすべての参加エクスチェンジにも適用されます。 |
 | `ts` | integer; recommended | サプライチェーンの開始時にリクエストが発生したときのタイムスタンプ（Unix 形式、つまりエポックからのミリ秒）。この値は、後続の仲介者全体を通して不変 (immutable) として保持されなければなりません。 |
-| `ds` | string; recommended | このリクエストの起源を認証するために使用されるデジタル署名。ビッドリクエストにある不変の属性のセットから構成されるダイジェスト文字列から、パブリッシャーまたはその信頼できるエージェントによって計算されます。詳細については、「[Inventory Authentication (インベントリ認証)](#inventoryauthentication)」セクションを参照してください。 |
-| `dsmap` | string | ダイジェストを作成するために使用される属性を示す識別子の順序付きリスト。このマップは、ビッドリクエストからダイジェストを再作成するための重要な指示を提供します。これは、`ds` 属性のデジタル署名を検証するために必要なステップです。詳細については、「[Inventory Authentication (インベントリ認証)](#inventoryauthentication)」セクションを参照してください。 |
-| `cert` | string; recommended | `ds` 属性のデジタル署名を生成するために使用される証明書（つまり、公開鍵）のファイル名。詳細については、「[Inventory Authentication (インベントリ認証)](#inventoryauthentication)」セクションを参照してください。 |
-| `digest` | string | デジタル署名を生成するために署名された完全なダイジェスト文字列。詳細については、「[Inventory Authentication (インベントリ認証)](#inventoryauthentication)」セクションを参照してください。注：これは、必要に応じたデバッグ目的のみを意図しています。帯域幅への影響のため、通常の Production トラフィック向けではありません。 |
+| `ds` | string; recommended | このリクエストの起源を認証するために使用されるデジタル署名。ビッドリクエストにある不変の属性のセットから構成されるダイジェスト文字列から、パブリッシャーまたはその信頼できるエージェントによって計算されます。詳細については、「[Inventory Authentication (インベントリ認証)](#inventory-authentication-%E3%82%A4%E3%83%B3%E3%83%99%E3%83%B3%E3%83%88%E3%83%AA%E8%AA%8D%E8%A8%BC)」セクションを参照してください。 |
+| `dsmap` | string | ダイジェストを作成するために使用される属性を示す識別子の順序付きリスト。このマップは、ビッドリクエストからダイジェストを再作成するための重要な指示を提供します。これは、`ds` 属性のデジタル署名を検証するために必要なステップです。詳細については、「[Inventory Authentication (インベントリ認証)](#inventory-authentication-%E3%82%A4%E3%83%B3%E3%83%99%E3%83%B3%E3%83%88%E3%83%AA%E8%AA%8D%E8%A8%BC)」セクションを参照してください。 |
+| `cert` | string; recommended | `ds` 属性のデジタル署名を生成するために使用される証明書（つまり、公開鍵）のファイル名。詳細については、「[Inventory Authentication (インベントリ認証)](#inventory-authentication-%E3%82%A4%E3%83%B3%E3%83%99%E3%83%B3%E3%83%88%E3%83%AA%E8%AA%8D%E8%A8%BC)」セクションを参照してください。 |
+| `digest` | string | デジタル署名を生成するために署名された完全なダイジェスト文字列。詳細については、「[Inventory Authentication (インベントリ認証)](#inventory-authentication-%E3%82%A4%E3%83%B3%E3%83%99%E3%83%B3%E3%83%88%E3%83%AA%E8%AA%8D%E8%A8%BC)」セクションを参照してください。注：これは、必要に応じたデバッグ目的のみを意図しています。帯域幅への影響のため、通常の Production トラフィック向けではありません。 |
 | `schain` | object; recommended | このオブジェクトは、サプライチェーン内のリンクと、サプライチェーンが完全であるかどうかを示すインジケータの両方を表します。詳細は [SupplyChain object](https://github.com/InteractiveAdvertisingBureau/openrtb/blob/master/supplychainobject.md) を参照してください。 |
 | `pchain` | string | TAG Payment ID Protocol で記述された埋め込み構文を含むペイメント ID チェーン文字列。注：この Source オブジェクトの認証機能は、"ads.txt" 仕様と組み合わせることで、この属性の非推奨につながる可能性があります。 |
 | `ext` | object | オプションのエクスチェンジ固有の拡張。 |
@@ -282,8 +282,8 @@ OpenRTB の場合、[Advertising Common Object Model (AdCOM)](https://github.com
 | `exp` | integer | オークションと履行 (fulfilment) の間に経過する可能性のある秒数の勧告 (Advisory)。 |
 | `dt` | integer | アイテムが履行されると予想されるタイムスタンプ（例：DOOH インプレッションが表示されるとき）。Unix 形式（つまり、エポックからのミリ秒）。 |
 | `dlvy` | integer; default 0 | アイテム（例：Ad オブジェクト）の配信方法が必要。0 = いずれかの方法、1 = アイテムはトランザクションの一部として送信されなければならない（例：ビッド自体の値によって、ビッドに含まれる URL によってフェッチされる）、2 = エクスチェンジに以前にアップロードされたアイテムがその ID によって参照されなければならない。エクスチェンジが事前のアップロードをサポートしていない場合、デフォルトの 0 は実質的に 1 と同じであることに注意してください（参照するアイテムがないため）。 |
-| `metric` | object array | `Metric` オブジェクトの配列。[Object: Metric (Metric オブジェクト)](#object_metric) を参照。 |
-| `deal` | object array | このアイテムに適用される特別な条件を伝える `Deal` オブジェクトの配列。[Object: Deal (Deal オブジェクト)](#object_deal) を参照。 |
+| `metric` | object array | `Metric` オブジェクトの配列。[Object: Metric (Metric オブジェクト)](#object-metric-metric-%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88) を参照。 |
+| `deal` | object array | このアイテムに適用される特別な条件を伝える `Deal` オブジェクトの配列。[Object: Deal (Deal オブジェクト)](#object-deal) を参照。 |
 | `private` | integer; default 0 | `Deal` オブジェクトで指名されたシートへのオークション資格のインジケータ。0 = すべてのビッドが受け入れられる、1 = ビッドは指定されたディールとその条件に制限される。 |
 | `spec` | object; required | `openrtb.domainspec` および `openrtb.domainver` で参照される仕様とバージョンに準拠する、提供されるアイテムを指定するレイヤー 4 ドメインオブジェクト構造。AdCOM v1.x の場合、ここで許可されるオブジェクトは `Placement` および AdCOM で指定されているこれらに従属するオブジェクトです。 |
 | `ext` | object | オプションのエクスチェンジ固有の拡張。 |
@@ -332,10 +332,10 @@ OpenRTB の場合、[Advertising Common Object Model (AdCOM)](https://github.com
 | --- | --- | --- |
 | `id` | string; required | これがレスポンスであるビッドリクエストの ID。`request.id` 属性と一致しなければなりません。 |
 | `bidid` | string | ログ記録/追跡を支援するためのビッダー生成のレスポンス ID。 |
-| `nbr` | integer | 適用可能な場合、入札しない理由（[List: No-Bid Reason Codes (リスト：ノービッド理由コード)](#list_nobidreasoncodes) を参照）。多くのエクスチェンジは、ノービッドを示すために単純な HTTP 204 レスポンスを好みますが、理由コードを示すレスポンスはデバッグシナリオで役立ちます。 |
+| `nbr` | integer | 適用可能な場合、入札しない理由（[List: No-Bid Reason Codes (リスト：ノービッド理由コード)](#list-no-bid-reason-codes) を参照）。多くのエクスチェンジは、ノービッドを示すために単純な HTTP 204 レスポンスを好みますが、理由コードを示すレスポンスはデバッグシナリオで役立ちます。 |
 | `cur` | string; default "USD" | ISO-4217 アルファコードを使用したビッド通貨。 |
-| `cdata` | string | エクスチェンジによってサポートされている場合、ビッダーがエクスチェンジのクッキーにデータを設定できるようにします。これはビッドリクエストで取得できます（[Object: Request (Request オブジェクト)](#object_request) の `cdata` を参照）。文字列は base85 クッキーセーフな文字でなければなりません。 |
-| `seatbid` | object array | `Seatbid` オブジェクトの配列。ビッドが行われる場合は 1 つ以上必須。[Object: Seatbid (Seatbid オブジェクト)](#object_seatbid) を参照。 |
+| `cdata` | string | エクスチェンジによってサポートされている場合、ビッダーがエクスチェンジのクッキーにデータを設定できるようにします。これはビッドリクエストで取得できます（[Object: Request (Request オブジェクト)](#object-request-request-%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88) の `cdata` を参照）。文字列は base85 クッキーセーフな文字でなければなりません。 |
+| `seatbid` | object array | `Seatbid` オブジェクトの配列。ビッドが行われる場合は 1 つ以上必須。[Object: Seatbid (Seatbid オブジェクト)](#object-seatbid-seatbid-%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88) を参照。 |
 | `ext` | object | オプションのデマンドソース固有の拡張。 |
 
 
@@ -347,7 +347,7 @@ OpenRTB の場合、[Advertising Common Object Model (AdCOM)](https://github.com
 | --- | --- | --- |
 | `seat` | string, recommended | このビッドが行われるバイヤーシート (buyer seat) の ID。 |
 | `package` | integer; default 0 | 複数のアイテムを含むオファーの場合、このフラグは、ビッダーがビッドのサブセットでの勝利を受け入れる意思があるか、パッケージとして完全なグループを必要とするかを示します。0 = 個々の勝利を受け入れる、1 = パッケージの勝利または敗北のみ。 |
-| `bid` | object array; required | アイテムに関連する 1 つ以上の `Bid` オブジェクトの配列。複数のビッドが同じアイテムに関連する場合があります。[Object: Bid (Bid オブジェクト)](#object_bid) を参照。 |
+| `bid` | object array; required | アイテムに関連する 1 つ以上の `Bid` オブジェクトの配列。複数のビッドが同じアイテムに関連する場合があります。[Object: Bid (Bid オブジェクト)](#object-bid-bid-%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88) を参照。 |
 | `ext` | object | オプションのデマンドソース固有の拡張。 |
 
 
@@ -368,7 +368,7 @@ OpenRTB の場合、[Advertising Common Object Model (AdCOM)](https://github.com
 | `lurl` | string | ビッドが失われたことが判明したときにエクスチェンジによって呼び出される Loss 通知 URL。置換マクロを含めることができます。エクスチェンジ固有のポリシーにより、Loss 通知のサポート、または勝者のクリアリングプライスの開示が排除され、`${OPENRTB_PRICE}` マクロが削除される（つまり、長さゼロの文字列に置き換えられる）場合があります。 |
 | `exp` | integer | バイヤーがオークションと履行 (fulfilment) の間に待機する意思がある秒数の勧告 (Advisory)。 |
 | `mid` | string | メディアをドメインオブジェクトの値として含めるのではなく、以前にエクスチェンジにアップロードされている場合に参照によって指定できるようにするための ID。 |
-| `macro` | object array | ビッド固有の値をマークアップに代入できるようにする `Macro` オブジェクトの配列。特に、`mid` 属性を介して参照される以前にアップロードされたメディアに役立ちます。[Object: Macro (Macro オブジェクト)](#object_macro) を参照。 |
+| `macro` | object array | ビッド固有の値をマークアップに代入できるようにする `Macro` オブジェクトの配列。特に、`mid` 属性を介して参照される以前にアップロードされたメディアに役立ちます。[Object: Macro (Macro オブジェクト)](#object-macro-macro-%E3%82%AA%E3%83%96%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88) を参照。 |
 | `media` | object | ビッドが勝った場合に提示されるメディアを指定するレイヤー 4 ドメインオブジェクト構造。`openrtb.domainspec` および `openrtb.domainver` で参照される仕様とバージョンに準拠します。AdCOM v1.x の場合、ここで許可されるオブジェクトは「Ad」および AdCOM で指定されているそれに従属するオブジェクトです。 |
 | `ext` | object | オプションのデマンドソース固有の拡張。 |
 
@@ -403,7 +403,7 @@ OpenRTB の場合、[Advertising Common Object Model (AdCOM)](https://github.com
 | `${OPENRTB_PRICE}` | ビッドと同じ通貨を使用したクリアリングプライス。 |
 | `${OPENRTB_CURRENCY}` | ビッドで使用される通貨（明示的または暗黙的）。確認のみを目的としています。 |
 | `${OPENRTB_MBR}` | マーケットビッド比率 (Market Bid Ratio)。クリアランスプライス / ビッド価格として定義されます。 |
-| `${OPENRTB_LOSS}` | Loss 理由コード（[List: Loss Reason Codes (リスト：Loss 理由コード)](#list_lossreasoncodes) を参照）。 |
+| `${OPENRTB_LOSS}` | Loss 理由コード（[List: Loss Reason Codes (リスト：Loss 理由コード)](#list-loss-reason-codes-%E3%83%AA%E3%82%B9%E3%83%88-loss-%E7%90%86%E7%94%B1%E3%82%B3%E3%83%BC%E3%83%89) を参照）。 |
 | `${OPENRTB_MIN_TO_WIN}` | エクスチェンジのオークションに勝つための最低入札額。ビッドと同じ通貨と単位を使用します。 |
 
 
@@ -693,7 +693,7 @@ Protocol Buffers (Protobuf)
 
 # Appendix B:  Change Log (付録 B: 変更履歴) <a name="appendixb_changelog"></a>
 
-この付録は、仕様の変更の簡単な要約として機能します。これらの変更は、仕様の実質的な部分にのみ関係し、日常的なドキュメントのフォーマット、情報の整理、または技術的な影響のない内容には関係しません。それについては、[Appendix C: Errata (付録 C: 正誤表)](#appendixc_errata) を参照してください。
+この付録は、仕様の変更の簡単な要約として機能します。これらの変更は、仕様の実質的な部分にのみ関係し、日常的なドキュメントのフォーマット、情報の整理、または技術的な影響のない内容には関係しません。それについては、[Appendix C: Errata (付録 C: 正誤表)](#appendix-c-errata-%E4%BB%98%E9%8C%B2-c-%E6%AD%A3%E8%AA%A4%E8%A1%A8) を参照してください。
 
 | Version | Release | Changes |
 | --- | --- | --- |
@@ -726,9 +726,9 @@ Protocol Buffers (Protobuf)
 
 # Appendix D:  Versioning Policy (付録 D: バージョニングポリシー) <a name="appendixd_versioning"></a>
 
-OpenRTB 3.0 以降、OpenRTB のバージョン番号は、互換性を損なう変更 (breaking changes) があった場合にのみ増分されます。言い換えると、バージョンを区別する必要がある場合、OpenRTB 3.1 は OpenRTB 3.0 とは異なるバージョンと見なされるべきです。たとえば、デマンドソースは、サプライソースから受信したビッドリクエストを解析するときに [バージョンヘッダー](#versionheaders) を考慮する場合があります。[OpenRTB Principles (OpenRTB の原則)](#openrtb_principles) を参照してください。
+OpenRTB 3.0 以降、OpenRTB のバージョン番号は、互換性を損なう変更 (breaking changes) があった場合にのみ増分されます。言い換えると、バージョンを区別する必要がある場合、OpenRTB 3.1 は OpenRTB 3.0 とは異なるバージョンと見なされるべきです。たとえば、デマンドソースは、サプライソースから受信したビッドリクエストを解析するときに [バージョンヘッダー](#version-headers-%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E3%83%98%E3%83%83%E3%83%80%E3%83%BC) を考慮する場合があります。[OpenRTB Principles (OpenRTB の原則)](#openrtb-principles-openrtb-%E3%81%AE%E5%8E%9F%E5%89%87) を参照してください。
 
-OpenRTB 仕様の現在のバージョンは、新しいフィールド、オブジェクト、または列挙リストの値など、互換性を損なわない改善がリリースされる場合、約 1 か月に 1 回更新されます。仕様自体に実質的な影響を与えない説明の明確化や修正などの正誤表も、毎月の更新中に対処されます。[Errata (正誤表)](#appendixc_errata) を参照してください。
+OpenRTB 仕様の現在のバージョンは、新しいフィールド、オブジェクト、または列挙リストの値など、互換性を損なわない改善がリリースされる場合、約 1 か月に 1 回更新されます。仕様自体に実質的な影響を与えない説明の明確化や修正などの正誤表も、毎月の更新中に対処されます。[Errata (正誤表)](#appendix-c-errata-%E4%BB%98%E9%8C%B2-c-%E6%AD%A3%E8%AA%A4%E8%A1%A8) を参照してください。
 
 リリースブランチは毎月のリリースごとに作成され、それらの履歴は GitHub で確認できます。リポジトリの master ブランチは常に最新のリリースを反映しますが、進行中の開発作業は 'develop' ブランチで行われます。
 

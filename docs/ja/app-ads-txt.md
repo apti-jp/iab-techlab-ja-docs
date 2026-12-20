@@ -110,7 +110,7 @@ Authorized Sellers for Apps (app-ads.txt) 仕様は、以下のプロセスを�
 
 ウェブサイトを公開し、その URL を提供することは、アプリの広告インベントリが承認されたセラースキームに参加するために必須（REQUIRED）です。
 
-このウェブサイト URL を使用して、関心のあるクローラーはパスを導出し、対応するドメイン上の app-ads.txt ファイルのクロールを試みます。検証者が公開された開発者 URL から `/app-ads.txt` パスの場所を導出する方法の詳細な説明については、[Translate developer URL to an app-ads.txt path](#translate-developer-url-to-an-app-adstxt-path) セクションを参照してください。また、開発者ウェブサイト URL が app-ads.txt URL に変換される例や、ファイルの検索においてサブドメインが検索される順序については、[Appendix B](#appendix-b-developer-url-to-app-adstxt-file-url-test-cases) を参照してください。
+このウェブサイト URL を使用して、関心のあるクローラーはパスを導出し、対応するドメイン上の app-ads.txt ファイルのクロールを試みます。検証者が公開された開発者 URL から `/app-ads.txt` パスの場所を導出する方法の詳細な説明については、[Translate developer URL to an app-ads.txt path](#translate-developer-url-to-an-app-ads-txt-path-%E9%96%8B%E7%99%BA%E8%80%85-url-%E3%82%92-app-ads-txt-%E3%83%91%E3%82%B9%E3%81%B8%E5%A4%89%E6%8F%9B%E3%81%99%E3%82%8B) セクションを参照してください。また、開発者ウェブサイト URL が app-ads.txt URL に変換される例や、ファイルの検索においてサブドメインが検索される順序については、[Appendix B](#appendix-b-developer-url-to-app-ads-txt-file-url-test-cases-%E4%BB%98%E9%8C%B2-b-%E9%96%8B%E7%99%BA%E8%80%85-url-%E3%81%8B%E3%82%89-app-ads-txt-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB-url-%E3%81%B8%E3%81%AE%E5%A4%89%E6%8F%9B%E3%83%86%E3%82%B9%E3%83%88%E3%82%B1%E3%83%BC%E3%82%B9) を参照してください。
 
 ### Publish an app-ads.txt file (app-ads.txt ファイルを公開する)
 
@@ -168,7 +168,7 @@ TAG Inventory Quality Guidelines は、アドネットワーク、アドエク�
 
 ### Crawl app listing pages in app stores (アプリストア内のアプリリストページをクロールする)
 
-対象の `storeurl` 値で指定された HTML ページをクロールします。値を抽出するために適切な HTML 解析ソリューションを使用して、上記の [App Stores](#app-stores) セクションで説明されている HTML `<meta>` タグから `developer_url`、`store_id`、および `bundle_id` プロパティを取得します。
+対象の `storeurl` 値で指定された HTML ページをクロールします。値を抽出するために適切な HTML 解析ソリューションを使用して、上記の [App Stores](#app-stores-%E3%82%A2%E3%83%97%E3%83%AA%E3%82%B9%E3%83%88%E3%82%A2) セクションで説明されている HTML `<meta>` タグから `developer_url`、`store_id`、および `bundle_id` プロパティを取得します。
 
 一意のアプリストア URL が毎週 1 回以下の頻度でクロールされるようにクロールを制限し、ストアの robots.txt ファイルの制約を尊重してください（MUST）。検証者は、ストアの全インベントリをクロールするのではなく、検証者が積極的に広告インプレッションの機会を受け取っているアプリのリストのみをクロールするべきです（SHOULD）。最初の app-ads.txt 採用期間を除けば、開発者がアプリ開発者 URL を頻繁に変更することは予想されず、多くの URL は変更されるとしても稀でしょう。
 
